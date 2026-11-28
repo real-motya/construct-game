@@ -88,8 +88,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 59.04451942443848,
-						"y": 76.05798149108887,
+						"x": 56,
+						"y": 72,
 						"width": 8,
 						"height": 8,
 						"originX": 0,
@@ -161,8 +161,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 75.38538360595703,
-						"y": 51.03408241271973,
+						"x": 72,
+						"y": 56,
 						"width": 8,
 						"height": 8,
 						"originX": 0,
@@ -221,8 +221,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 18.25382423400879,
-						"y": 17.121681213378906,
+						"x": 16,
+						"y": 16,
 						"width": 8,
 						"height": 8,
 						"originX": 0,
@@ -259,8 +259,8 @@
 						"y": 64,
 						"width": 8,
 						"height": 8,
-						"originX": 0.5,
-						"originY": 0.5,
+						"originX": 0,
+						"originY": 0,
 						"color": [
 							1,
 							1,
@@ -293,8 +293,44 @@
 						"y": 64,
 						"width": 8,
 						"height": 8,
-						"originX": 0.5,
-						"originY": 0.5,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Item",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Аптечка",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 12,
+					"sid": 130458668429934,
+					"tags": "",
+					"instanceVariables": {
+						"ItemType": "Аптечка"
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 40,
+						"y": 56,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
 						"color": [
 							1,
 							1,

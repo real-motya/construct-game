@@ -203,6 +203,78 @@
 						"angle": 0,
 						"sampling": "nearest"
 					}
+				},
+				{
+					"type": "NPC",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 10,
+					"sid": 932011328767897,
+					"tags": "",
+					"instanceVariables": {
+						"dialogId": "recruit_he"
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 88,
+						"y": 24,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "NPC",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 2",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 11,
+					"sid": 751571545865479,
+					"tags": "",
+					"instanceVariables": {
+						"dialogId": "recruit_she"
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 88,
+						"y": 48,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
 				}
 			],
 			"sid": 798648002981022,
@@ -258,8 +330,8 @@
 					"showing": false,
 					"locked": false,
 					"world": {
-						"x": 80.01633806060185,
-						"y": 71.9833737844803,
+						"x": 592,
+						"y": 8,
 						"width": 120,
 						"height": 100,
 						"originX": 0.5,
@@ -309,8 +381,8 @@
 					"showing": false,
 					"locked": false,
 					"world": {
-						"x": 46.01633806060185,
-						"y": 24.983373784480307,
+						"x": 512,
+						"y": 72,
 						"width": 70,
 						"height": 32,
 						"originX": 0,
@@ -344,8 +416,8 @@
 					"showing": false,
 					"locked": false,
 					"world": {
-						"x": 80.01633806060185,
-						"y": 69.9833737844803,
+						"x": 632,
+						"y": 64,
 						"width": 110,
 						"height": 16,
 						"originX": 0.5,
@@ -430,8 +502,8 @@
 					"showing": false,
 					"locked": false,
 					"world": {
-						"x": -16.72329597641597,
-						"y": 55.07382407134554,
+						"x": 536,
+						"y": 96,
 						"width": 200,
 						"height": 30,
 						"originX": 0,
@@ -516,8 +588,8 @@
 					"showing": false,
 					"locked": false,
 					"world": {
-						"x": 26.837669084771775,
-						"y": 69.31493201201937,
+						"x": 568,
+						"y": 0,
 						"width": 32,
 						"height": 32,
 						"originX": 0.5,
