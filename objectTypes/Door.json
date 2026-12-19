@@ -13,7 +13,13 @@
 			"sid": 986993587415357
 		}
 	],
-	"behaviorTypes": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "solid",
+			"name": "Solid",
+			"sid": 718884862388803
+		}
+	],
 	"effectTypes": [],
 	"animations": {
 		"items": [
