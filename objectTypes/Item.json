@@ -2,7 +2,7 @@
 	"name": "Item",
 	"plugin-id": "Sprite",
 	"sid": 303374829521702,
-	"isGlobal": false,
+	"isGlobal": true,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [
 		{
@@ -72,8 +72,8 @@
 					{
 						"width": 8,
 						"height": 8,
-						"originX": -15.125,
-						"originY": -15.125,
+						"originX": 0,
+						"originY": 0,
 						"originalSource": "",
 						"exportFormat": "lossless",
 						"exportQuality": 0.8,
