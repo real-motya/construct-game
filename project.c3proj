@@ -85,7 +85,8 @@
 			"DialogText",
 			"Elevator",
 			"Locker",
-			"Ghost"
+			"Ghost",
+			"Sprite"
 		],
 		"subfolders": []
 	},
