@@ -127,8 +127,6 @@ globalThis.DB = {
             ]
         },
 
-        // Relayer: живёт в шкафчиках (объект Locker), в пулы призраков не входит.
-        // TODO: в ГДД HP = 1 (похоже на заглушку), поставлено 400. Мувсет и отсутствие уязвимостей - по ГДД.
         "relayer": {
             name: "Relayer",
             hp: 400,
@@ -140,7 +138,7 @@ globalThis.DB = {
             drops: []
         },
 
-        // ---- Враги ниже в ГДД описаны только названием. ВСЕ ЦИФРЫ ВРЕМЕННЫЕ (placeholder), ждём данные от геймдизайнера ----
+        // ---- Враги ниже в ГДД описаны только названием. ВСЕ ЦИФРЫ ВРЕМЕННЫЕ (placeholder)
         "bone_machine": {
             name: "Bone Machine", hp: 450, sp: 20, canEscape: true, levels: [1], placeholder: true,
             affinities: { holy: "vuln", cut: "resist", gun: "resist" },
@@ -180,7 +178,7 @@ globalThis.DB = {
     },
 
     // Составы боёв. Ключ "ghost_<имя макета>" - пул призрака (instance variable Pool у Ghost, по умолчанию берётся по макету).
-    // Каждая строка = один возможный состав (до 4 врагов). Relayer сюда не входит - он только в шкафчиках.
+    // Каждая строка = один возможный состав (до 4 врагов). Relayer сюда не входит
     ENCOUNTERS: {
         "ghost_Level_1": [
             ["helpless_child"],
