@@ -1,7 +1,7 @@
 {
-	"name": "TilemapLevel_1",
+	"name": "TilemapLevel_3",
 	"plugin-id": "Tilemap",
-	"sid": 605547648705048,
+	"sid": 989116560690204,
 	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [],
@@ -9,7 +9,7 @@
 		{
 			"behaviorId": "solid",
 			"name": "Solid",
-			"sid": 709236556281391
+			"sid": 968309428672500
 		}
 	],
 	"effectTypes": [],
@@ -22,7 +22,7 @@
 		"exportFormat": "lossless",
 		"exportQuality": 0.8,
 		"fileType": "image/png",
-		"imageSpriteId": 3218246,
+		"imageSpriteId": 6577654,
 		"useCollisionPoly": true,
 		"tag": ""
 	},

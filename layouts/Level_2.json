@@ -7,7 +7,7 @@
 			"subLayers": [],
 			"instances": [
 				{
-					"type": "TilemapLevel_1",
+					"type": "TilemapLevel_12",
 					"properties": {
 						"initially-visible": true,
 						"tile-width": 8,

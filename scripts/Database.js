@@ -91,18 +91,19 @@ globalThis.DB = {
     ENEMIES: {
         "default": {
             name: "Helpless Child",
-            hp: 300,
+            hp: 170,
             canEscape: true,
             affinities: { blunt: "vuln", holy: "resist" },
             skills: ["cleave", "dia"],
             drops: [
                 { skillId: "cleave", chance: 0.12 },
-                { skillId: "dia",    chance: 0.08 }
+                { skillId: "dia",    chance: 0.08 },
+                { itemId: "Аптечка", chance: 0.15 }
             ]
         },
         "helpless_child": {
             name: "Helpless Child",
-            hp: 300,
+            hp: 160,
             sp: 30,
             canEscape: true,
             levels: [1],
@@ -110,12 +111,13 @@ globalThis.DB = {
             skills: ["cleave", "dia"],
             drops: [
                 { skillId: "cleave", chance: 0.15 },
-                { skillId: "dia",    chance: 0.10 }
+                { skillId: "dia",    chance: 0.10 },
+                { itemId: "Аптечка", chance: 0.15 }
             ]
         },
         "weakling": {
             name: "Weakling",
-            hp: 350,
+            hp: 180,
             sp: 20,
             canEscape: true,
             levels: [1],
@@ -123,13 +125,14 @@ globalThis.DB = {
             skills: ["punch", "kouha"],
             drops: [
                 { skillId: "punch", chance: 0.15 },
-                { skillId: "kouha", chance: 0.10 }
+                { skillId: "kouha", chance: 0.10 },
+                { itemId: "Аптечка", chance: 0.15 }
             ]
         },
 
         "relayer": {
             name: "Relayer",
-            hp: 400,
+            hp: 220,
             sp: 60,
             canEscape: false,
             levels: [1, 2],
@@ -140,40 +143,56 @@ globalThis.DB = {
 
         // ---- Враги ниже в ГДД описаны только названием. ВСЕ ЦИФРЫ ВРЕМЕННЫЕ (placeholder)
         "bone_machine": {
-            name: "Bone Machine", hp: 450, sp: 20, canEscape: true, levels: [1], placeholder: true,
+            name: "Bone Machine", hp: 240, sp: 20, canEscape: true, levels: [1], placeholder: true,
             affinities: { holy: "vuln", cut: "resist", gun: "resist" },
             skills: ["bash", "cleave"],
-            drops: [{ skillId: "bash", chance: 0.10 }]
+            drops: [{ skillId: "bash", chance: 0.10 },
+                    { itemId: "Аптечка", chance: 0.15 }]
         },
         "reckoner": {
-            name: "Reckoner", hp: 500, sp: 24, canEscape: true, levels: [1], placeholder: true,
+            name: "Reckoner", hp: 260, sp: 24, canEscape: true, levels: [1], placeholder: true,
             affinities: { occult: "vuln", gun: "resist" },
             skills: ["gale_slash", "single_shot"],
-            drops: [{ skillId: "single_shot", chance: 0.10 }]
+            drops: [{ skillId: "single_shot", chance: 0.10 },
+                    { itemId: "Аптечка", chance: 0.15 }]
         },
         "young_god": {
-            name: "Young God", hp: 800, sp: 60, canEscape: true, levels: [2], placeholder: true,
+            name: "Young God", hp: 420, sp: 60, canEscape: true, levels: [2], placeholder: true,
             affinities: { holy: "vuln", occult: "null" },
             skills: ["eiga", "maeiga", "dia"],
-            drops: [{ skillId: "maeiga", chance: 0.08 }]
+            drops: [{ skillId: "maeiga", chance: 0.08 },
+                    { itemId: "Аптечка", chance: 0.15 }]
         },
-        "suicide_machine": {
-            name: "Suicide Machine", hp: 600, sp: 40, canEscape: true, levels: [2], placeholder: true,
+          "suicide_machine": {
+            name: "Suicide Machine", hp: 600, canEscape: false, levels: [2], placeholder: true, isBoss: true,
             affinities: { blunt: "vuln", gun: "resist" },
             skills: ["single_shot", "bullet_hell"],
             drops: [{ skillId: "bullet_hell", chance: 0.08 }]
         },
-        "pulse_demon": {
-            name: "Pulse Demon", hp: 650, sp: 60, canEscape: true, levels: [2], placeholder: true,
+          "pulse_demon": {
+            name: "Pulse Demon", hp: 650, canEscape: false, levels: [1], placeholder: true, isBoss: true,
             affinities: { cut: "vuln", occult: "resist" },
             skills: ["eiga", "maeiga", "debilitate"],
             drops: [{ skillId: "eiga", chance: 0.10 }]
         },
         "bodysnatcher": {
-            name: "Bodysnatcher", hp: 700, sp: 40, canEscape: true, levels: [2], placeholder: true,
+            name: "Bodysnatcher", hp: 380, sp: 40, canEscape: true, levels: [2], placeholder: true,
             affinities: { holy: "vuln", cut: "resist" },
             skills: ["debilitate", "cleave", "gale_slash"],
-            drops: [{ skillId: "gale_slash", chance: 0.08 }]
+            drops: [{ skillId: "gale_slash", chance: 0.08 },
+                    { itemId: "Аптечка", chance: 0.15 }]
+        },
+        "death": {
+            name: "Смерть", hp: 700, canEscape: false, levels: [], placeholder: true, isBoss: true,
+            affinities: {},
+            skills: [],
+            drops: []
+        },
+        "devil": {
+            name: "Дьявол", hp: 900, canEscape: false, levels: [], placeholder: true, isBoss: true,
+            affinities: {},
+            skills: [],
+            drops: []
         }
     },
 
