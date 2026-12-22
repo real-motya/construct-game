@@ -211,11 +211,10 @@ globalThis.DB = {
         ],
         "ghost_Level_2": [
             ["young_god"],
-            ["suicide_machine"],
             ["bodysnatcher"],
-            ["pulse_demon", "bodysnatcher"],
-            ["suicide_machine", "pulse_demon"],
-            ["young_god", "bodysnatcher"]
+            ["young_god", "bodysnatcher"],
+            ["bodysnatcher", "bodysnatcher"],
+            ["young_god", "young_god"]
         ]
     }
 };
