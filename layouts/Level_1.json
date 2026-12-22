@@ -230,7 +230,7 @@
 							1
 						],
 						"z": 0,
-						"angle": 0
+						"angle": 0.005605275237375362
 					}
 				},
 				{
@@ -396,7 +396,7 @@
 					"type": "NPC",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "he",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -432,7 +432,7 @@
 					"type": "NPC",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 2",
+						"initial-animation": "she",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -551,15 +551,15 @@
 					"tags": "",
 					"instanceVariables": {
 						"EnemyType": "pulse_demon",
-						"CountOfEnemies": 1
+						"CountOfEnemies": 3
 					},
 					"behaviors": {},
 					"materialSurfaceType": "smooth",
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 91.83893585205078,
-						"y": 67.35370635986328,
+						"x": 88,
+						"y": 64,
 						"width": 8,
 						"height": 8,
 						"originX": 0,

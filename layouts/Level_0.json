@@ -196,7 +196,7 @@
 					"type": "NPC",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "he",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -232,7 +232,7 @@
 					"type": "NPC",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 2",
+						"initial-animation": "she",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
