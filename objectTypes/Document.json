@@ -1,0 +1,55 @@
+{
+	"name": "Document",
+	"plugin-id": "Sprite",
+	"sid": 383688993786385,
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"instanceVariables": [
+		{
+			"name": "docId",
+			"type": "string",
+			"desc": "",
+			"show": true,
+			"sid": 740856228411477
+		},
+		{
+			"name": "fullscreen",
+			"type": "boolean",
+			"desc": "",
+			"show": true,
+			"sid": 874662690013088
+		}
+	],
+	"behaviorTypes": [],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"frames": [
+					{
+						"width": 250,
+						"height": 250,
+						"originX": 0,
+						"originY": 0,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 270893,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				],
+				"sid": 425377053321684,
+				"name": "Animation 1",
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"speed": 5
+			}
+		],
+		"subfolders": []
+	}
+}

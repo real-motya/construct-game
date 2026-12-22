@@ -89,7 +89,8 @@
 			"Sprite",
 			"FadeOverlay",
 			"TilemapLevel_3",
-			"Preview"
+			"Preview",
+			"Document"
 		],
 		"subfolders": []
 	},
