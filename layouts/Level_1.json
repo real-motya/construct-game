@@ -230,43 +230,6 @@
 							1
 						],
 						"z": 0,
-						"angle": 0.005605275237375362
-					}
-				},
-				{
-					"type": "Enemy",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Enemy0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 6,
-					"sid": 203123737846712,
-					"tags": "",
-					"instanceVariables": {
-						"EnemyType": "helpless_child",
-						"CountOfEnemies": 1
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 152,
-						"y": 64,
-						"width": 8,
-						"height": 8,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
 						"angle": 0
 					}
 				},
@@ -558,7 +521,44 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 88,
+						"x": 32,
+						"y": 24,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Enemy",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Enemy0",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 6,
+					"sid": 418342786426019,
+					"tags": "",
+					"instanceVariables": {
+						"EnemyType": "weakling",
+						"CountOfEnemies": 2
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 144,
 						"y": 64,
 						"width": 8,
 						"height": 8,
