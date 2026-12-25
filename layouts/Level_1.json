@@ -509,43 +509,6 @@
 						"enable-collisions": true,
 						"live-preview": false
 					},
-					"uid": 16,
-					"sid": 393972684601569,
-					"tags": "",
-					"instanceVariables": {
-						"EnemyType": "pulse_demon",
-						"CountOfEnemies": 3
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 32,
-						"y": 24,
-						"width": 8,
-						"height": 8,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Enemy",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Enemy0",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
 					"uid": 6,
 					"sid": 418342786426019,
 					"tags": "",
@@ -558,7 +521,7 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 144,
+						"x": 152,
 						"y": 64,
 						"width": 8,
 						"height": 8,
@@ -606,8 +569,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 56,
-						"y": 104,
+						"x": 224,
+						"y": 152,
 						"width": 8,
 						"height": 8,
 						"originX": 0,
@@ -654,7 +617,118 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 72,
+						"x": 48,
+						"y": 24,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Document",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 2",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 38,
+					"sid": 223474598541537,
+					"tags": "",
+					"instanceVariables": {
+						"docId": "newspaper_1",
+						"fullscreen": true
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 112,
+						"y": 24,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Document",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 2",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 45,
+					"sid": 706433920644922,
+					"tags": "",
+					"instanceVariables": {
+						"docId": "hint_press_turn",
+						"fullscreen": true
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 64,
+						"y": 24,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Document",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Animation 2",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 46,
+					"sid": 594459824213730,
+					"tags": "",
+					"instanceVariables": {
+						"docId": "hint_defend_items",
+						"fullscreen": true
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 320,
 						"y": 64,
 						"width": 8,
 						"height": 8,
@@ -674,118 +748,7 @@
 					"type": "Document",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 38,
-					"sid": 223474598541537,
-					"tags": "",
-					"instanceVariables": {
-						"docId": "newspaper_1",
-						"fullscreen": true
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 15.160409927368164,
-						"y": 94.06182861328125,
-						"width": 8,
-						"height": 8,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Document",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 45,
-					"sid": 706433920644922,
-					"tags": "",
-					"instanceVariables": {
-						"docId": "hint_press_turn",
-						"fullscreen": true
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 59.85453224182129,
-						"y": 65.4713134765625,
-						"width": 8,
-						"height": 8,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Document",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 46,
-					"sid": 594459824213730,
-					"tags": "",
-					"instanceVariables": {
-						"docId": "hint_defend_items",
-						"fullscreen": true
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 321.98016357421875,
-						"y": 62.17127990722656,
-						"width": 8,
-						"height": 8,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
-					"type": "Document",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Animation 2",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -802,8 +765,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 9.868548393249512,
-						"y": 67.62659454345703,
+						"x": 96,
+						"y": 24,
 						"width": 8,
 						"height": 8,
 						"originX": 0,
@@ -822,7 +785,7 @@
 					"type": "Document",
 					"properties": {
 						"initially-visible": true,
-						"initial-animation": "Animation 1",
+						"initial-animation": "Animation 2",
 						"initial-frame": 0,
 						"enable-collisions": true,
 						"live-preview": false
@@ -839,8 +802,8 @@
 					"showing": true,
 					"locked": false,
 					"world": {
-						"x": 36.17097473144531,
-						"y": 63.616966247558594,
+						"x": 80,
+						"y": 24,
 						"width": 8,
 						"height": 8,
 						"originX": 0,
