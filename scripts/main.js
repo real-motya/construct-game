@@ -965,13 +965,14 @@ export async function start(runtime) {
             return id;
         }
 
-        // Таблица: id предмета в DB.ITEMS -> имя анимации в InvIcon (без пробелов/кириллицы)
+        // Таблица соответствия id предмета из DB.ITEMS и имени анимации в InvIcon
         const ITEM_ICON_NAMES = {
             "Аптечка":    "medkit",
             "Ампула":     "ampule",
             "Белый елей": "white_oil",
             "Аглаофотис": "aglaophotis",
-            "Спрей":      "spray"
+            "Спрей":      "spray",
+            "Гемостатик": "hemostatic"
         };
 
         // Возвращает имя кадра анимации InvIcon для предмета
@@ -1217,11 +1218,16 @@ export async function start(runtime) {
                     label: `${m.name} (${m.skills.length}/${m.maxSkills})`
                 }));
             } else if (invMode === "select_heal_target") {
-                title = "КОГО ЛЕЧИТЬ?";
+                const pendingData = globalThis.DB?.ITEMS?.[pendingHealItemId];
+                title = pendingData?.revivePct
+                    ? "КОГО ВОЗРОДИТЬ?"
+                    : (pendingData?.restoreSp ? "КОМУ ВОССТАНОВИТЬ SP?" : "КОГО ЛЕЧИТЬ?");
                 footer = "E/Enter: выбр.  Esc: назад";
                 invEntries = (globalThis.gameParty || []).map((m, idx) => ({
                     memberIndex: idx,
-                    label: `${m.name} (${m.hp}/${m.maxHp})`
+                    label: pendingData?.restoreSp
+                        ? `${m.name} (${m.sp}/${m.maxSp})`
+                        : `${m.name} (${m.hp}/${m.maxHp})`
                 }));
             } else if (invMode === "replace") {
                 title = "ЗАМЕНИТЬ УМЕНИЕ";
@@ -1689,55 +1695,90 @@ export async function start(runtime) {
                 return;
             }
 
-            // Режим выбора цели для лечащего предмета
+            // Применяет расходник к выбранному члену партии вне боя
+            const applyMapSupply = (itemId, target) => {
+                const itemData = globalThis.DB?.ITEMS?.[itemId];
+                if (!target || !itemData) return;
+
+                if (itemData.heal) {
+                    if (target.hp <= 0) {
+                        closeInventory();
+                        speaker = "ИНВЕНТАРЬ";
+                        openDialog(`${target.name}: персонаж пал. Нужен Белый елей.`);
+                        return;
+                    }
+                    if (target.hp >= target.maxHp) {
+                        closeInventory();
+                        speaker = "ИНВЕНТАРЬ";
+                        openDialog(`${target.name}: здоровье уже полное.`);
+                        return;
+                    }
+                    const idx = inventory.indexOf(itemId);
+                    if (idx !== -1) inventory.splice(idx, 1);
+                    target.hp = Math.min(target.maxHp, target.hp + itemData.heal);
+                    target.statuses = [];
+                } else if (itemData.restoreSp) {
+                    if (target.sp >= target.maxSp) {
+                        closeInventory();
+                        speaker = "ИНВЕНТАРЬ";
+                        openDialog(`${target.name}: SP уже полные.`);
+                        return;
+                    }
+                    const idx = inventory.indexOf(itemId);
+                    if (idx !== -1) inventory.splice(idx, 1);
+                    target.sp = Math.min(target.maxSp, target.sp + itemData.restoreSp);
+                } else if (itemData.revivePct) {
+                    if (target.hp > 0) {
+                        closeInventory();
+                        speaker = "ИНВЕНТАРЬ";
+                        openDialog(`${target.name}: персонаж уже в строю.`);
+                        return;
+                    }
+                    const idx = inventory.indexOf(itemId);
+                    if (idx !== -1) inventory.splice(idx, 1);
+                    target.hp = Math.max(1, Math.round(target.maxHp * itemData.revivePct));
+                    target.statuses = [];
+                }
+
+                pendingHealItemId = null;
+                invMode = "supplies";
+                redrawInventory();
+            };
+
+            // Режим выбора цели для расходника
             if (invMode === "select_heal_target") {
                 const target = globalThis.gameParty[invEntries[invSelected].memberIndex];
-                const itemData = globalThis.DB?.ITEMS?.[pendingHealItemId];
-                if (!target || !itemData) {
+                if (!target || !pendingHealItemId) {
                     pendingHealItemId = null;
                     invMode = "supplies";
                     redrawInventory();
                     return;
                 }
-                if (target.hp >= target.maxHp) {
-                    closeInventory();
-                    speaker = "ИНВЕНТАРЬ";
-                    openDialog(`${target.name}: здоровье уже полное.`);
-                    return;
-                }
-                const idx = inventory.indexOf(pendingHealItemId);
-                if (idx !== -1) inventory.splice(idx, 1);
-                target.hp = Math.min(target.maxHp, target.hp + itemData.heal);
-                target.statuses = [];
-                pendingHealItemId = null;
-                invMode = "supplies";
-                redrawInventory();
+                applyMapSupply(pendingHealItemId, target);
                 return;
             }
 
-            // Лечащие предметы из базы данных
+            // Расходные предметы из базы данных
             const itemData = globalThis.DB?.ITEMS?.[entry.id];
-            if (itemData && itemData.heal) {
-                const party = globalThis.gameParty || [];
-                if (party.length > 1) {
-                    pendingHealItemId = entry.id;
-                    invMode = "select_heal_target";
-                    invSelected = 0;
-                    redrawInventory();
-                    return;
-                }
-                const hero = party[0];
-                if (!hero || hero.hp >= hero.maxHp) {
+            if (itemData) {
+                if (itemData.cureStatus) {
                     closeInventory();
                     speaker = "ИНВЕНТАРЬ";
-                    openDialog("Здоровье уже полное.");
+                    openDialog(`${entry.id}: используется только в бою.`);
                     return;
                 }
-                inventory.splice(inventory.indexOf(entry.id), 1);
-                hero.hp = Math.min(hero.maxHp, hero.hp + itemData.heal);
-                hero.statuses = [];
-                redrawInventory();
-                return;
+                if (itemData.heal || itemData.restoreSp || itemData.revivePct) {
+                    const party = globalThis.gameParty || [];
+                    if (party.length > 1) {
+                        pendingHealItemId = entry.id;
+                        invMode = "select_heal_target";
+                        invSelected = 0;
+                        redrawInventory();
+                        return;
+                    }
+                    applyMapSupply(entry.id, party[0]);
+                    return;
+                }
             }
 
             // Ключи и прочие квестовые предметы

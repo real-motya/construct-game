@@ -1166,30 +1166,75 @@ export async function start(runtime) {
             if (subKind === "ally_target" || subKind === "enemy_target") return playerUse(member, entry.skill, [entry.target]);
             if (subKind === "analyze_target") return analyze(entry.target);
 
+            // Применяет выбранный расходник к цели в бою и тратит иконку хода
+            const applyBattleItem = (itemName, target) => {
+                const itemData = DB.ITEMS[itemName];
+                if (!itemData || !target) return backToMenu();
+
+                const idx = inventory.indexOf(itemName);
+                if (idx !== -1) inventory.splice(idx, 1);
+
+                if (itemData.heal) {
+                    target.hp = Math.min(target.maxHp, target.hp + itemData.heal);
+                    target.statuses = [];
+                    return say(`${target.name}: ${itemName}\n+${itemData.heal} HP`, () => afterPlayerAction(COST_NORMAL));
+                }
+
+                if (itemData.restoreSp) {
+                    target.sp = Math.min(target.maxSp, target.sp + itemData.restoreSp);
+                    return say(`${target.name}: ${itemName}\n+${itemData.restoreSp} SP`, () => afterPlayerAction(COST_NORMAL));
+                }
+
+                if (itemData.revivePct) {
+                    const revivedHp = Math.max(1, Math.round(target.maxHp * itemData.revivePct));
+                    target.hp = revivedHp;
+                    target.statuses = [];
+                    target.buffs = [];
+                    return say(`${target.name} возрождён!\nHP: ${revivedHp}`, () => afterPlayerAction(COST_NORMAL));
+                }
+
+                if (itemData.cureStatus) {
+                    ensureCombatantState(target);
+                    target.statuses = target.statuses.filter(s => s.type !== itemData.cureStatus);
+                    const statusLabel = STATUS_NAMES[itemData.cureStatus] || itemData.cureStatus;
+                    return say(`${target.name}: ${itemName}\nСнят эффект: ${statusLabel}`, () => afterPlayerAction(COST_NORMAL));
+                }
+
+                return say(`${target.name}: ${itemName}`, () => afterPlayerAction(COST_NORMAL));
+            };
+
             if (subKind === "item") {
                 const itemData = DB.ITEMS[entry.item];
+                if (!itemData) return backToMenu();
+
+                if (itemData.revivePct) {
+                    const deadAllies = party.filter(m => m.hp <= 0);
+                    if (deadAllies.length === 0) return say("Нет павших союзников.", backToMenu);
+                    if (deadAllies.length === 1) return applyBattleItem(entry.item, deadAllies[0]);
+                    return openSubMenu(
+                        "item_target",
+                        deadAllies.map(a => ({ label: `${a.name} (пал)`, target: a, itemName: entry.item }))
+                    );
+                }
+
                 const livingAllies = alive();
                 if (livingAllies.length > 1) {
                     return openSubMenu(
                         "item_target",
-                        livingAllies.map(a => ({ label: `${a.name} (${a.hp}/${a.maxHp})`, target: a, itemName: entry.item }))
+                        livingAllies.map(a => ({
+                            label: itemData.restoreSp
+                                ? `${a.name} (${a.sp}/${a.maxSp})`
+                                : `${a.name} (${a.hp}/${a.maxHp})`,
+                            target: a,
+                            itemName: entry.item
+                        }))
                     );
                 }
-                const target = livingAllies[0] || member;
-                const heal = itemData?.heal || 40;
-                inventory.splice(inventory.indexOf(entry.item), 1);
-                target.hp = Math.min(target.maxHp, target.hp + heal);
-                target.statuses = [];
-                return say(`${target.name}: ${entry.item}\n+${heal} HP`, () => afterPlayerAction(COST_NORMAL));
+                return applyBattleItem(entry.item, livingAllies[0] || member);
             }
 
             if (subKind === "item_target") {
-                const heal = DB.ITEMS[entry.itemName]?.heal || 40;
-                const idx = inventory.indexOf(entry.itemName);
-                if (idx !== -1) inventory.splice(idx, 1);
-                entry.target.hp = Math.min(entry.target.maxHp, entry.target.hp + heal);
-                entry.target.statuses = [];
-                return say(`${entry.target.name}: ${entry.itemName}\n+${heal} HP`, () => afterPlayerAction(COST_NORMAL));
+                return applyBattleItem(entry.itemName, entry.target);
             }
         }
 

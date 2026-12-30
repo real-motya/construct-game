@@ -73,7 +73,8 @@ globalThis.DB = {
         "Ампула":      { name: "Ампула",      restoreSp: 75,           battleUsable: true },
         "Белый елей":  { name: "Белый елей",  revivePct: 0.5,          battleUsable: true },
         "Аглаофотис":  { name: "Аглаофотис",  cureStatus: "brainwash", battleUsable: true },
-        "Спрей":       { name: "Спрей",       cureStatus: "stun",      battleUsable: true }
+        "Спрей":       { name: "Спрей",       cureStatus: "stun",      battleUsable: true },
+        "Гемостатик":  { name: "Гемостатик",  cureStatus: "bleed",     battleUsable: true }
     },
 
     // === Оружие (бесплатная базовая атака в бою, предмет в сумке: "weapon:<id>") ===
