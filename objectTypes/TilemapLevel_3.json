@@ -27,6 +27,21 @@
 		"tag": ""
 	},
 	"tile-collision-polys": {
+		"11": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": false
+		},
 		"12": {
 			"collisionPoly": {
 				"points": [
@@ -43,6 +58,21 @@
 			"useCollisionPoly": false
 		},
 		"13": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": false
+		},
+		"14": {
 			"collisionPoly": {
 				"points": [
 					0,
@@ -177,187 +207,7 @@
 			},
 			"useCollisionPoly": false
 		},
-		"43": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"46": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"47": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"48": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"49": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"61": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"62": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"63": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"64": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"76": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"77": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"78": {
-			"collisionPoly": {
-				"points": [
-					0,
-					0,
-					1,
-					0,
-					1,
-					1,
-					0,
-					1
-				]
-			},
-			"useCollisionPoly": false
-		},
-		"79": {
+		"53": {
 			"collisionPoly": {
 				"points": [
 					0,
@@ -478,6 +328,51 @@
 			"useCollisionPoly": false
 		},
 		"112": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": false
+		},
+		"117": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": false
+		},
+		"118": {
+			"collisionPoly": {
+				"points": [
+					0,
+					0,
+					1,
+					0,
+					1,
+					1,
+					0,
+					1
+				]
+			},
+			"useCollisionPoly": false
+		},
+		"119": {
 			"collisionPoly": {
 				"points": [
 					0,
