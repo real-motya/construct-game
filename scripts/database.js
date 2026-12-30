@@ -51,17 +51,17 @@ globalThis.DB = {
         dia:         { name: "Dia",         type: "heal",   target: "single_ally",  costType: "sp",     cost: 4,  power: 160 },
         media:       { name: "Media",       type: "heal",   target: "all_allies",   costType: "sp",     cost: 8,  power: 90 },
 
-        // === Наложение эффектов (длительность 1 ход) ===
-        brainwasher: { name: "Brainwasher", type: "status", target: "single_enemy", costType: "sp",     cost: 8,  status: "brainwash", statusTurns: 1, accuracy: 0.85 },
-        telepathy:   { name: "Telepathy",   type: "status", target: "single_enemy", costType: "sp",     cost: 8,  status: "stun",      statusTurns: 1, accuracy: 0.85 },
+        // === Наложение эффектов (длительность 2 хода) ===
+        brainwasher: { name: "Brainwasher", type: "status", target: "single_enemy", costType: "sp",     cost: 8,  status: "brainwash", statusTurns: 2, accuracy: 0.85 },
+        telepathy:   { name: "Telepathy",   type: "status", target: "single_enemy", costType: "sp",     cost: 8,  status: "stun",      statusTurns: 2, accuracy: 0.85 },
 
-        // === Баффы (длительность 1 ход, одного типа не складываются) ===
-        fermata:     { name: "Fermata",     type: "buff",   target: "single_ally",  costType: "sp",     cost: 12, turns: 1, buff: { atk: 1.3 } },
-        staccato:    { name: "Staccato",    type: "buff",   target: "single_ally",  costType: "sp",     cost: 12, turns: 1, buff: { def: 1.3 } },
-        heat_riser:  { name: "Heat Riser",  type: "buff",   target: "single_ally",  costType: "sp",     cost: 24, turns: 1, buff: { atk: 1.6, def: 1.6 } },
+        // === Баффы (длительность 2 хода, одного типа не складываются) ===
+        fermata:     { name: "Fermata",     type: "buff",   target: "single_ally",  costType: "sp",     cost: 12, turns: 2, buff: { atk: 1.3 } },
+        staccato:    { name: "Staccato",    type: "buff",   target: "single_ally",  costType: "sp",     cost: 12, turns: 2, buff: { def: 1.3 } },
+        heat_riser:  { name: "Heat Riser",  type: "buff",   target: "single_ally",  costType: "sp",     cost: 24, turns: 2, buff: { atk: 1.6, def: 1.6 } },
 
-        // === Дебаффы (длительность 1 ход) ===
-        debilitate:  { name: "Debilitate",  type: "debuff", target: "single_enemy", costType: "sp",     cost: 24, turns: 1, accuracy: 0.95, buff: { atk: 0.625, def: 0.625 } },
+        // === Дебаффы (длительность 2 хода) ===
+        debilitate:  { name: "Debilitate",  type: "debuff", target: "single_enemy", costType: "sp",     cost: 24, turns: 2, accuracy: 0.95, buff: { atk: 0.625, def: 0.625 } },
 
         // === Навык второй фазы финального босса ===
         gigantomachia: { name: "Gigantomachia", type: "blunt", target: "all_enemies", costType: "sp", cost: 0, power: 400, accuracy: 0.95 }

@@ -656,9 +656,9 @@ export async function start(runtime) {
             return mult;
         }
 
-        // Добавляет бафф или дебафф на 1 ход (эффекты одного типа не складываются)
+        // Добавляет бафф или дебафф на 2 хода (эффекты одного типа не складываются)
         // fresh защищает бафф на себя от мгновенного списания в конце того же действия
-        function applyBuff(target, buffObj, turns = 1, fresh = false) {
+        function applyBuff(target, buffObj, turns = 2, fresh = false) {
             ensureCombatantState(target);
             const parts = [];
             if (buffObj.atk && buffObj.atk !== 1) {
@@ -679,8 +679,8 @@ export async function start(runtime) {
             }
         }
 
-        // Накладывает статус на 1 ход (боссы невосприимчивы, повторное наложение обновляет длительность)
-        function applyStatus(target, statusType, turns = 1, fresh = false) {
+        // Накладывает статус на 2 хода (боссы невосприимчивы, повторное наложение обновляет длительность)
+        function applyStatus(target, statusType, turns = 2, fresh = false) {
             if (target.isBoss) return;
             ensureCombatantState(target);
             const existing = target.statuses.find(s => s.type === statusType);
@@ -704,10 +704,10 @@ export async function start(runtime) {
             ensureCombatantState(unit);
             const logs = [];
 
-            // Кровотечение снимает 5% от maxHp, минимум 1 HP
+            // Кровотечение снимает 10% от maxHp, минимум 1 HP
             const bleed = unit.statuses.find(s => s.type === "bleed");
             if (bleed && unit.hp > 0) {
-                const dmg = Math.max(1, Math.round((unit.maxHp || 100) * 0.05));
+                const dmg = Math.max(1, Math.round((unit.maxHp || 100) * 0.10));
                 unit.hp = Math.max(0, unit.hp - dmg);
                 moveUnitBackward(unit);
                 logs.push(`${unit.name}: кровотечение -${dmg} HP`);
@@ -890,10 +890,18 @@ export async function start(runtime) {
             if (target.hp <= 0) tags.push("(пал)");
             let text = `Урон ${damage} ${tags.join(" ")}`.trim();
 
-            // Если у навыка есть статус, пробуем наложить его на живую цель (боссы невосприимчивы)
-            if (skill.status && !target.isBoss && Math.random() < (skill.statusChance ?? 0.35) && target.hp > 0) {
-                applyStatus(target, skill.status, skill.statusTurns ?? 1, target === user);
-                text += `\n${STATUS_NAMES[skill.status] || skill.status}`;
+            // Попытка наложить статус на живую цель (боссы невосприимчивы)
+            if (!target.isBoss && target.hp > 0) {
+                if (skill.status && Math.random() < (skill.statusChance ?? 0.35)) {
+                    applyStatus(target, skill.status, skill.statusTurns ?? 2, target === user);
+                    text += `\n${STATUS_NAMES[skill.status] || skill.status}`;
+                } else if (skill.type === "cut" && Math.random() < 0.20) {
+                    applyStatus(target, "bleed", 2, target === user);
+                    text += `\n${STATUS_NAMES.bleed}`;
+                } else if (skill.type === "blunt" && Math.random() < 0.20) {
+                    applyStatus(target, "stun", 2, target === user);
+                    text += `\n${STATUS_NAMES.stun}`;
+                }
             }
             return { text, cost };
         }
@@ -911,7 +919,7 @@ export async function start(runtime) {
                     rows.push({ target: t, text: `+${applyHeal(user, t, skill.power || 100)} HP` });
                 }
             } else if (skill.type === "buff" || skill.type === "debuff") {
-                const turns = skill.turns ?? 1;
+                const turns = skill.turns ?? 2;
                 if (skill.type === "debuff" && skill.accuracy !== undefined) {
                     // Дебафф с проверкой точности может промахнуться
                     for (const t of targets) {
@@ -931,7 +939,7 @@ export async function start(runtime) {
                 }
             } else if (skill.type === "status") {
                 // Чистые статусные умения по типу Brainwasher и Telepathy
-                const turns = skill.statusTurns ?? 1;
+                const turns = skill.statusTurns ?? 2;
                 for (const t of targets) {
                     if (t.isBoss) {
                         rows.push({ target: t, text: "Невосприимчив!" });
@@ -957,6 +965,56 @@ export async function start(runtime) {
             else if (rows.length === 1) messages = [`${header}\n${rows[0].text}`];
             else messages = [header, ...rows.map(r => `${r.target.name}\n${r.text}`)];
             return { messages, cost };
+        }
+
+        // Выполняет случайное действие юнита под промывкой мозгов
+        function executeBrainwashAction(unit, ownParty, opposingParty, onDone) {
+            // Если юнит знает Dia или Media и хватает ресурсов, он может вылечить противоположную сторону
+            const healSkills = (unit.skills || [])
+                .filter(id => id === "dia" || id === "media")
+                .map(id => DB.SKILLS[id])
+                .filter(s => s && canAfford(unit, s));
+
+            if (healSkills.length > 0 && opposingParty.length > 0 && Math.random() < 0.5) {
+                const healSkill = pick(healSkills);
+                const targets = skillTarget(healSkill) === "all_allies"
+                    ? opposingParty
+                    : [pick(opposingParty)];
+                payCost(unit, healSkill);
+                const res = useSkill(unit, healSkill, targets);
+                const msgs = [...res.messages];
+                msgs[0] = `${unit.name} под промывкой!\n` + msgs[0];
+                return sayChain(msgs, onDone);
+            }
+
+            // Иначе юнит бьет случайного члена своей партии (если он один, то бьет себя)
+            const others = ownParty.filter(u => u !== unit);
+            const target = others.length ? pick(others) : unit;
+            let skill;
+            let targets = [target];
+
+            if (unit.isEnemy) {
+                const attackSkills = (unit.skills || [])
+                    .map(id => DB.SKILLS[id])
+                    .filter(s => s && canAfford(unit, s) && ["cut", "blunt", "gun", "holy", "occult"].includes(s.type));
+                if (attackSkills.length > 0) {
+                    skill = pick(attackSkills);
+                    payCost(unit, skill);
+                    if (skillTarget(skill) === "all_enemies") {
+                        targets = others.length ? others : [unit];
+                    }
+                } else {
+                    skill = BASIC_STRIKE;
+                }
+            } else {
+                skill = getBasicAttack(unit);
+            }
+
+            moveUnitForward(unit);
+            const res = useSkill(unit, skill, targets);
+            const msgs = [...res.messages];
+            msgs[0] = `${unit.name} под промывкой!\n` + msgs[0];
+            return sayChain(msgs, onDone);
         }
 
         // ==========================================
@@ -985,14 +1043,7 @@ export async function start(runtime) {
                 return say(`${cur.name} оглушён и пропускает ход.`, () => afterPlayerAction(COST_NORMAL));
             }
             if (hasStatus(cur, "brainwash")) {
-                // Под промывкой герой бьет случайного союзника (если один, то себя)
-                const others = alive().filter(m => m !== cur);
-                const target = others.length ? pick(others) : cur;
-                moveUnitForward(cur);
-                const res = useSkill(cur, BASIC_STRIKE, [target]);
-                const msgs = [...res.messages];
-                msgs[0] = `${cur.name} под промывкой!\n` + msgs[0];
-                return sayChain(msgs, () => afterPlayerAction(COST_NORMAL));
+                return executeBrainwashAction(cur, alive(), aliveEnemies(), () => afterPlayerAction(COST_NORMAL));
             }
             turnText = `Ход: ${cur.name}`;
             messageText = turnText;
@@ -1330,14 +1381,7 @@ export async function start(runtime) {
                 return say(`${en.name} оглушён.`, () => afterEnemyAction(COST_NORMAL));
             }
             if (hasStatus(en, "brainwash")) {
-                // Под промывкой враг бьет другого врага (если один, то себя)
-                const others = aliveEnemies().filter(f => f !== en);
-                const target = others.length ? pick(others) : en;
-                moveUnitForward(en);
-                const res = useSkill(en, BASIC_STRIKE, [target]);
-                const msgs = [...res.messages];
-                msgs[0] = `${en.name} под промывкой!\n` + msgs[0];
-                return sayChain(msgs, () => afterEnemyAction(COST_NORMAL));
+                return executeBrainwashAction(en, aliveEnemies(), alive(), () => afterEnemyAction(COST_NORMAL));
             }
 
             const { skill, targets } = pickEnemyAction(en);
