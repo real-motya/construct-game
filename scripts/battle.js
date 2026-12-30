@@ -84,7 +84,7 @@ export async function start(runtime) {
     // Настройки сдвига вперед при атаке и дрожания при получении урона
     const MOVE_OFFSET = 6;      // на сколько пикселей юнит выходит вперед
     const MOVE_SPEED = 48;      // скорость движения в пикселях в секунду
-    const SHAKE_DURATION = 0.5; // длительность дрожания в секундах
+    const SHAKE_DURATION = 1.0; // длительность дрожания в секундах
     const SHAKE_AMP = 2;        // сила дрожания влево и вправо в пикселях
     const SHAKE_FREQ = 45;      // скорость дрожания
 
@@ -547,16 +547,35 @@ export async function start(runtime) {
         // Победа: проверяем выпадение карточек или предметов, помечаем врагов убранными и пишем winFlag
         function victory() {
             const messages = [multi ? "Враги повержены." : `${enemies[0].name} повержен.`];
-            for (const en of enemies) {
-                const dropped = (en.drops || []).find(d => Math.random() < d.chance);
-                if (dropped?.skillId && DB.SKILLS[dropped.skillId]) {
-                    inventory.push(`card:${dropped.skillId}`);
-                    messages.push(`Получена карточка:\n${DB.SKILLS[dropped.skillId].name}`);
-                } else if (dropped?.itemId && DB.ITEMS[dropped.itemId]) {
-                    inventory.push(dropped.itemId);
-                    messages.push(`Получен предмет:\n${DB.ITEMS[dropped.itemId].name}`);
+
+            // Единый бросок награды на весь бой (п. 4.15 ГДД)
+            const rewardRoll = Math.random();
+            if (rewardRoll < 0.4) {
+                // Выпал расходник
+                const itemRoll = Math.random();
+                let itemId;
+                if (itemRoll < 0.55) {
+                    itemId = "Аптечка";
+                } else if (itemRoll < 0.85) {
+                    itemId = pick(["Аглаофотис", "Спрей", "Гемостатик"]);
+                } else {
+                    itemId = "Белый елей";
+                }
+                if (DB.ITEMS[itemId]) {
+                    inventory.push(itemId);
+                    messages.push(`Получен предмет:\n${DB.ITEMS[itemId].name}`);
+                }
+            } else if (rewardRoll < 0.8) {
+                // Выпала карточка умения одного из врагов боя
+                const pool = [...new Set(enemies.flatMap(en => en.skills || []))].filter(id => DB.SKILLS[id]);
+                if (pool.length) {
+                    const skillId = pick(pool);
+                    inventory.push(`card:${skillId}`);
+                    messages.push(`Получена карточка:\n${DB.SKILLS[skillId].name}`);
                 }
             }
+            // rewardRoll >= 0.8: ничего не выпадает
+
             sayChain(messages, () => {
                 const ls = globalThis.levelState[ctx.returnLayout];
                 if (ls) {
@@ -1094,7 +1113,7 @@ export async function start(runtime) {
                 return say(skill.costType === "hp_pct" ? "Недостаточно HP." : "Недостаточно SP.", backToMenu);
             }
             payCost(member, skill);
-            if (isAttackSkill(skill)) moveUnitForward(member);
+            moveUnitForward(member);
             waitBeforeAction(`${member.name}: ${skill.name}...`, ACTION_DELAY, () => {
                 const res = useSkill(member, skill, targets);
                 sayChain(res.messages, () => afterPlayerAction(res.cost));
@@ -1125,6 +1144,7 @@ export async function start(runtime) {
 
         // Показывает уязвимости, сопротивления, нули и отражения врага
         function analyze(en) {
+            moveUnitForward(active());
             const groups = { vuln: [], resist: [], null: [], repel: [] };
             for (const [type, affinity] of Object.entries(en.affinities)) {
                 if (groups[affinity]) groups[affinity].push(DAMAGE_TYPE_NAMES[type] || type);
@@ -1200,6 +1220,7 @@ export async function start(runtime) {
                 // Защита на 1 ход (снижает входящий урон вдвое и убирает бонус хода за уязвимость)
                 const cur = active();
                 cur.guarding = true;
+                moveUnitForward(cur);
                 say(`${cur.name} встаёт в защиту.`, () => afterPlayerAction(COST_NORMAL));
             } else {
                 // Побег
@@ -1221,6 +1242,8 @@ export async function start(runtime) {
             const applyBattleItem = (itemName, target) => {
                 const itemData = DB.ITEMS[itemName];
                 if (!itemData || !target) return backToMenu();
+
+                moveUnitForward(member);
 
                 const idx = inventory.indexOf(itemName);
                 if (idx !== -1) inventory.splice(idx, 1);
@@ -1386,7 +1409,7 @@ export async function start(runtime) {
 
             const { skill, targets } = pickEnemyAction(en);
             payCost(en, skill);
-            if (isAttackSkill(skill)) moveUnitForward(en);
+            moveUnitForward(en);
 
             waitBeforeAction(`${en.name}: ${skill.name}...`, ACTION_DELAY, () => {
                 const res = useSkill(en, skill, targets);
