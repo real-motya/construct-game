@@ -150,42 +150,6 @@
 					}
 				},
 				{
-					"type": "Item",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Key1",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 107,
-					"sid": 217647770808147,
-					"tags": "",
-					"instanceVariables": {
-						"ItemType": "первый ключ"
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 456,
-						"y": 120,
-						"width": 8,
-						"height": 8,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Player",
 					"properties": {
 						"initially-visible": true,
@@ -380,42 +344,6 @@
 					}
 				},
 				{
-					"type": "Item",
-					"properties": {
-						"initially-visible": true,
-						"initial-animation": "Аптечка",
-						"initial-frame": 0,
-						"enable-collisions": true,
-						"live-preview": false
-					},
-					"uid": 12,
-					"sid": 130458668429934,
-					"tags": "",
-					"instanceVariables": {
-						"ItemType": "Аптечка"
-					},
-					"behaviors": {},
-					"materialSurfaceType": "smooth",
-					"showing": true,
-					"locked": false,
-					"world": {
-						"x": 24,
-						"y": 24,
-						"width": 8,
-						"height": 8,
-						"originX": 0,
-						"originY": 0,
-						"color": [
-							1,
-							1,
-							1,
-							1
-						],
-						"z": 0,
-						"angle": 0
-					}
-				},
-				{
 					"type": "Locker",
 					"properties": {
 						"initially-visible": true,
@@ -474,7 +402,7 @@
 					"locked": false,
 					"world": {
 						"x": 152,
-						"y": 64,
+						"y": 56,
 						"width": 8,
 						"height": 8,
 						"originX": 0,
@@ -1100,6 +1028,114 @@
 					"world": {
 						"x": 432,
 						"y": 208,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Item",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Key1",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 107,
+					"sid": 217647770808147,
+					"tags": "",
+					"instanceVariables": {
+						"ItemType": "первый ключ"
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 456,
+						"y": 120,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Item",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Аптечка",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 12,
+					"sid": 803248091793700,
+					"tags": "",
+					"instanceVariables": {
+						"ItemType": "Аптечка"
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 24,
+						"y": 24,
+						"width": 8,
+						"height": 8,
+						"originX": 0,
+						"originY": 0,
+						"color": [
+							1,
+							1,
+							1,
+							1
+						],
+						"z": 0,
+						"angle": 0
+					}
+				},
+				{
+					"type": "Item",
+					"properties": {
+						"initially-visible": true,
+						"initial-animation": "Аптечка",
+						"initial-frame": 0,
+						"enable-collisions": true,
+						"live-preview": false
+					},
+					"uid": 85,
+					"sid": 285146617054288,
+					"tags": "",
+					"instanceVariables": {
+						"ItemType": "Аптечка"
+					},
+					"behaviors": {},
+					"materialSurfaceType": "smooth",
+					"showing": true,
+					"locked": false,
+					"world": {
+						"x": 448,
+						"y": 200,
 						"width": 8,
 						"height": 8,
 						"originX": 0,

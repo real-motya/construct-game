@@ -39,8 +39,8 @@ export async function start(runtime) {
     const BACKGROUNDS = {
         "Level_0": [0.10, 0.10, 0.12],
         "Level_1": [0.07, 0.16, 0.08],
-        "Level_2": [0.16, 0.07, 0.07],
-        "Level_3": [0.05, 0.05, 0.05],
+        "Level_2": [0.05, 0.05, 0.05],
+        "Level_3": [0.16, 0.07, 0.07],
         "default": [0.08, 0.08, 0.10]
     };
 

@@ -2,7 +2,7 @@
 	"name": "Item",
 	"plugin-id": "Sprite",
 	"sid": 303374829521702,
-	"isGlobal": true,
+	"isGlobal": false,
 	"editorNewInstanceIsReplica": true,
 	"instanceVariables": [
 		{

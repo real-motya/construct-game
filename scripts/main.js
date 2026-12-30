@@ -117,7 +117,7 @@ export async function start(runtime) {
         textPad: 4,
         maxLines: 8,                   // сколько строк помещается на одной странице
         backdropOpacity: 0.6,          // прозрачность темного задника под окном
-        fadeDuration: 0.3,               // длительность затемнения в секундах
+        fadeDuration: 0.3,             // длительность затемнения в секундах
         colors: {
             border:   [1, 1, 1],
             bg:       [0.04, 0.05, 0.04],
@@ -129,7 +129,6 @@ export async function start(runtime) {
     };
 
     // Объекты, которые прячутся при старте макета
-    // (Death*, Respawn*, Exit* остались от старой системы боя)
     const HIDDEN_ON_START = [
         "abyss",
         "DeathPanel", "DeathTitleText", "RespawnButton", "ExitButton", "RespawnText", "ExitText", "DeathCursor"
@@ -140,10 +139,10 @@ export async function start(runtime) {
         "Level_0": { x: 16, y: 32 },
         "Level_1": { x: 16, y: 64 },
         "Level_2": { x: 16, y: 54 },
-        "Level_3": { x: 16, y: 56 }    // временные координаты
+        "Level_3": { x: 48, y: 88 }
     };
 
-    // Порядок уровней (лифт без заданного TargetLayout ведет на следующий макет из списка)
+    // Порядок уровней
     const LEVEL_ORDER = ["Level_0", "Level_1", "Level_2", "Level_3"];
 
     // === Шкафчики и Relayer ===
@@ -337,7 +336,6 @@ export async function start(runtime) {
                 she: { dx: 0,  dy: TILE }
             };
             const existingNpcs = getLive("NPC");
-            const faceRight = layoutName === "Level_0" || layoutName === "Level_1";
 
             for (const [compId, offset] of Object.entries(companionOffsets)) {
                 let npc = existingNpcs.find(n => n.instVars?.dialogId === compId);
@@ -349,8 +347,8 @@ export async function start(runtime) {
                 } else {
                     npc.setPosition(levelStart.x + offset.dx, levelStart.y + offset.dy);
                 }
-                // Поворачиваем спутников вправо на Level_0 и Level_1 (кадр 0 влево, кадр 1 вправо)
-                if (faceRight) npc.animationFrame = 1;
+                // Поворот спутников вправо на всех уровнях (кадр 0 влево, кадр 1 вправо)
+                npc.animationFrame = 1;
             }
         }
 
