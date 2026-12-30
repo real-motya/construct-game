@@ -773,6 +773,7 @@ export async function start(runtime) {
             t.height = h + DOC_UI.textPad;
             if (pt) t.sizePt = pt;
             t.horizontalAlign = align;
+            t.verticalAlign = "top";
             t.text = str;
             t.fontColor = rgb;
             placeTopLeft(t, x, y);
@@ -893,6 +894,7 @@ export async function start(runtime) {
             t.height = h + INV_UI.textPad;
             if (pt) t.sizePt = pt;
             t.horizontalAlign = align;
+            t.verticalAlign = "top";
             t.text = str;
             t.fontColor = rgb;
             placeTopLeft(t, x, y);
@@ -1034,6 +1036,23 @@ export async function start(runtime) {
                 cut = cut.slice(0, -1);
             }
             return `${cut}...`;
+        }
+
+        // Подбирает максимальный кегль (не крупнее startPt), при котором текст целиком влезает в maxWidthPx.
+        // Ничего не обрезает — если даже minPt не влезает, возвращает minPt как есть (текст может вылезти за край).
+        function fitFontSizeNoTruncate(str, maxWidthPx, startPt, minPt = 2) {
+            const text = String(str || "");
+            if (!text) return startPt;
+
+            const cleanFont = String(getInvFontFace()).replace(/^["']|["']$/g, "");
+            const safeWidth = Math.max(10, maxWidthPx - 3);
+            const measure = s => _measureCtx.measureText(s).width;
+
+            for (let pt = startPt; pt >= minPt; pt -= 0.5) {
+                _measureCtx.font = `${pt}pt "${cleanFont}"`;
+                if (measure(text) <= safeWidth) return pt;
+            }
+            return minPt;
         }
 
         // === Разбор и приведение имен предметов ===
@@ -1382,7 +1401,8 @@ export async function start(runtime) {
             // Нижние два окна
             if (hasIcons) {
                 const sel = invEntries[invSelected] || null;
-                const selTitle = sel ? fitHudLabel(sel.label, INV_HUD.leftW - 8, INV_HUD.fontPt + 1) : "";
+                const selTitle = sel ? sel.label : "";
+                const selTitlePt = sel ? fitFontSizeNoTruncate(selTitle, INV_HUD.leftW - 8, INV_HUD.fontPt + 1) : INV_HUD.fontPt + 1;
 
                 makeInvRect(layerName, INV_HUD.leftX, INV_HUD.y, INV_HUD.leftW, INV_HUD.h, colors.border);
                 makeInvRect(layerName, INV_HUD.leftX + 1, INV_HUD.y + 1, INV_HUD.leftW - 2, INV_HUD.h - 2, colors.bg);
@@ -1390,7 +1410,7 @@ export async function start(runtime) {
                 makeInvRect(layerName, INV_HUD.rightX + 1, INV_HUD.y + 1, INV_HUD.rightW - 2, INV_HUD.h - 2, colors.bg);
 
                 makeInvText(layerName, INV_HUD.leftX + 4, INV_HUD.y + 6, INV_HUD.leftW - 8, 10,
-                    selTitle, colors.title, INV_HUD.fontPt + 1);
+                    selTitle, colors.title, selTitlePt);
 
                 if (invMode === "keys") {
                     const useActive = keyActionMenu && keyActionIndex === 0;
@@ -1413,7 +1433,11 @@ export async function start(runtime) {
                         : "";
                     makeInvText(layerName, INV_HUD.rightX + 4, INV_HUD.y + 4, INV_HUD.rightW - 8, INV_HUD.h - 8, queueLabel, colors.text, INV_HUD.fontPt);
                 } else {
-                    makeInvText(layerName, INV_HUD.leftX + 4, INV_HUD.y + 16, INV_HUD.leftW - 8, 9, "- Использовать на...", colors.text, INV_HUD.fontPt - 1);
+                    {
+                        const hintPt = fitFontSizeNoTruncate("- Использовать на...", INV_HUD.leftW - 8, INV_HUD.fontPt - 1);
+                        makeInvText(layerName, INV_HUD.leftX + 4, INV_HUD.y + 16, INV_HUD.leftW - 8, 9,
+                            "- Использовать на...", colors.text, hintPt);
+                    }
 
                     const party = globalThis.gameParty || [];
                     party.forEach((m, i) => {
